@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+  <title>me&it — 2026</title>
+  <style>
+    /* ============================================================
+       FONTS
+    ============================================================ */
+    @font-face {
+      font-family: 'Suisse Intl Trial';
+      src: url('fonts/suisse_intl_trial/SuisseIntlTrial-Regular.otf') format('opentype');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'Suisse Intl Trial';
+      src: url('fonts/suisse_intl_trial/SuisseIntlTrial-Book.otf') format('opentype');
+      font-weight: 450;
+    }
+    @font-face {
+      font-family: 'Suisse Intl Trial';
+      src: url('fonts/suisse_intl_trial/SuisseIntlTrial-Medium.otf') format('opentype');
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: 'Suisse Intl Trial';
+      src: url('fonts/suisse_intl_trial/SuisseIntlTrial-Semibold.otf') format('opentype');
+      font-weight: 600;
+    }
+    @font-face {
+      font-family: 'Suisse Intl Trial';
+      src: url('fonts/suisse_intl_trial/SuisseIntlTrial-Bold.otf') format('opentype');
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: 'PP Palma';
+      src: url('fonts/pp_palma/PPPalma-FizzyLight.otf') format('opentype');
+      font-weight: 300;
+    }
+    @font-face {
+      font-family: 'PP Palma';
+      src: url('fonts/pp_palma/PPPalma-FizzyMedium.otf') format('opentype');
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: 'PP Palma';
+      src: url('fonts/pp_palma/PPPalma-FizzyHeavy.otf') format('opentype');
+      font-weight: 800;
+    }
+
+    /* ============================================================
+       CSS VARIABLES
+    ============================================================ */
+    :root {
+      /* Colors */
+      --color-bg:           #FFFFFF;
+      --color-red:          #C10A28;
+      --color-purple:       #300A6E;
+      --color-dark:         #111111;
+      --color-surface:      #F2F2F2;
+      --color-border:       #E5E5E5;
+      --color-text-muted:   #888888;
+      --color-text-faint:   #BBBBBB;
+
+      /* Fonts */
+      --font-body:    'Suisse Intl Trial', 'Helvetica Neue', Arial, sans-serif;
+      --font-display: 'PP Palma', Georgia, serif;
+
+      /* Type scale */
+      --text-xs:   0.6875rem;   /* 11px */
+      --text-sm:   0.8125rem;   /* 13px */
+      --text-base: 1rem;        /* 16px */
+      --text-md:   1.0625rem;   /* 17px */
+      --text-lg:   1.25rem;     /* 20px */
+      --text-xl:   1.5rem;      /* 24px */
+      --text-2xl:  2rem;        /* 32px */
+      --text-3xl:  2.5rem;      /* 40px */
+      --text-4xl:  3.5rem;      /* 56px */
+      --text-hero: clamp(4.5rem, 11vw, 10rem);
+
+      /* Spacing */
+      --sp-1:  4px;
+      --sp-2:  8px;
+      --sp-3:  12px;
+      --sp-4:  16px;
+      --sp-5:  20px;
+      --sp-6:  24px;
+      --sp-8:  32px;
+      --sp-10: 40px;
+      --sp-12: 48px;
+      --sp-16: 64px;
+      --sp-20: 80px;
+      --sp-24: 96px;
+      --sp-32: 128px;
+
+      /* Grid */
+      --page-margin: clamp(20px, 5vw, 80px);
+      --max-width:   1440px;
+
+      /* Radii */
+      --radius-sm:   8px;
+      --radius-md:   16px;
+      --radius-lg:   20px;
+      --radius-full: 9999px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: auto; }
+    body {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-dark);
+      background: var(--color-bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; object-fit: cover; }
+    button { font-family: var(--font-body); cursor: pointer; border: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--page-margin);
+    }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    .site-nav {
+      position: fixed;
+      top: var(--sp-4);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      width: calc(100% - var(--page-margin) * 2);
+      max-width: 900px;
+      background: #fff;
+      border-radius: var(--radius-full);
+      padding: var(--sp-3) var(--sp-5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-4);
+      opacity: 0;
+      animation: navSlideDown 0.9s cubic-bezier(0.22, 1, 0.36, 1) 3.3s forwards;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 24px;
+      color: var(--color-dark);
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .nav-logo .bold { font-weight: 500; }
+
+    .nav-links {
+      display: flex;
+      gap: var(--sp-6);
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: var(--text-sm);
+      color: var(--color-dark);
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+
+    .nav-cta {
+      flex-shrink: 0;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: #fff;
+      background: var(--color-purple);
+      border-radius: var(--radius-full);
+      padding: var(--sp-2) var(--sp-5);
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--color-dark); }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      min-height: 560px;
+      background: var(--color-purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+    #hero-bg canvas {
+      display: block;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #fff;
+      padding: 0 var(--page-margin);
+      pointer-events: none;
+    }
+    .hero-content a { pointer-events: all; }
+
+    /* Entrance animations */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes navSlideDown {
+      from { opacity: 0; transform: translateX(-50%) translateY(-120%); }
+      to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+    @keyframes hintFadeOut {
+      from { opacity: 1; }
+      to   { opacity: 0; pointer-events: none; }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: var(--text-hero);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--sp-2);
+      opacity: 0;
+      animation: heroFadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0s forwards;
+    }
+    .hero-title .bold { font-weight: 500; }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.375rem);
+      font-weight: 400;
+      max-width: 540px;
+      margin: 0 auto var(--sp-10);
+      line-height: 1.45;
+      opacity: 0;
+      animation: heroFadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: var(--sp-3);
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: heroFadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 1.8s forwards;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 400;
+      border-radius: var(--radius-full);
+      padding: 10px var(--sp-8);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, font-weight 0s;
+      letter-spacing: 0.01em;
+    }
+    .btn-pill:hover { font-weight: 500; }
+    .btn-white {
+      background: #fff;
+      color: var(--color-dark);
+      border: 1.5px solid #fff;
+    }
+    .btn-white:hover { background: #d4d4d4; border-color: #d4d4d4; font-weight: 500; }
+    .btn-outline {
+      background: var(--color-red);
+      color: #fff;
+      border: none;
+    }
+    .btn-outline:hover { background: #000; }
+
+    .hero-hint {
+      position: absolute;
+      bottom: var(--sp-8);
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: var(--text-xs);
+      color: rgba(255,255,255,0.35);
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      animation:
+        heroFadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 2.3s forwards,
+        hintFadeOut 0.7s ease 5.3s forwards;
+    }
+
+    /* ============================================================
+       INTRODUCTION
+    ============================================================ */
+    #introduction {
+      position: relative;
+      height: 450vh;
+    }
+
+    .intro-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .intro-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, var(--color-purple) 0%, #ffffff 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .intro-text-wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--page-margin);
+    }
+
+    .intro-animated-text {
+      font-family: var(--font-body);
+      font-size: 48px;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      max-width: 22em;
+    }
+
+    .intro-word {
+      color: rgba(0, 0, 0, 0.18);
+      transition: color 0.25s ease;
+      display: inline;
+    }
+    .intro-word.revealed {
+      color: var(--color-purple);
+    }
+
+    /* ============================================================
+       SECTION TITLES
+    ============================================================ */
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: var(--text-4xl);
+      text-align: center;
+      margin-bottom: var(--sp-16);
+      letter-spacing: -0.02em;
+      color: var(--color-dark);
+    }
+
+    /* ============================================================
+       SPEAKERS
+    ============================================================ */
+    #speakers {
+      padding: var(--sp-24) var(--page-margin);
+      background: var(--color-bg);
+    }
+    #speakers .section-title,
+    #speakers .speaker-card {
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+    #speakers .section-title.spk-visible,
+    #speakers .speaker-card.spk-visible {
+      opacity: 1;
+      transform: translateX(0);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .speakers-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--sp-4);
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+    .speaker-card {
+      flex: 0 0 calc(20% - 13px);
+      min-width: 0;
+    }
+
+    .speaker-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--color-surface);
+      cursor: pointer;
+      transition: background 0.25s;
+      padding: 16px;
+    }
+    .speaker-card:hover { background: var(--color-red); }
+
+    .speaker-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      border-radius: 10px;
+      transition: filter 0.25s;
+    }
+
+    .speaker-info {
+      padding-top: var(--sp-4);
+    }
+
+    .speaker-name {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--color-dark);
+      margin-bottom: 6px;
+      line-height: 1.2;
+      transition: color 0.25s;
+    }
+    .speaker-role {
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: rgba(0, 0, 0, 0.8);
+      transition: color 0.25s;
+      margin-bottom: 12px;
+    }
+    .speaker-company {
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: rgba(0, 0, 0, 0.5);
+      transition: color 0.25s;
+    }
+    .speaker-card:hover .speaker-name,
+    .speaker-card:hover .speaker-role,
+    .speaker-card:hover .speaker-company { color: #fff; }
+
+    /* ============================================================
+       PROGRAM
+    ============================================================ */
+    #program {
+      padding: var(--sp-24) var(--page-margin);
+      background: var(--color-bg);
+    }
+    #program .section-title,
+    #program .program-day-label,
+    #program .program-row {
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+    #program .section-title.prg-visible,
+    #program .program-day-label.prg-visible,
+    #program .program-row.prg-visible {
+      opacity: 1;
+      transform: translateX(0);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .program-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .program-day {
+      margin-bottom: var(--sp-16);
+    }
+
+    .program-day-label {
+      font-family: var(--font-body);
+      font-size: var(--text-3xl);
+      font-weight: 500;
+      color: var(--color-red);
+      margin-bottom: var(--sp-4);
+      letter-spacing: -2px;
+    }
+
+    .program-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 12px;
+    }
+
+    .program-row {
+      transition: background 0.18s;
+      cursor: pointer;
+    }
+    /* row-level hover removed — individual talk cards handle hover */
+
+    .program-row--meta {
+      cursor: default;
+    }
+
+    .program-row td {
+      padding: var(--sp-3) var(--sp-4);
+      vertical-align: top;
+    }
+
+    .program-meta-label {
+      font-size: 14px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-muted);
+      background: #F3F3F3;
+      border-radius: 16px;
+      padding: 16px var(--sp-4) !important;
+    }
+
+    .td-time {
+      width: 15%;
+      height: 1px;
+      padding: 0 var(--sp-3) 0 0 !important;
+      vertical-align: top;
+    }
+    .time-tag {
+      display: block;
+      height: 100%;
+      background: #F3F3F3;
+      border-radius: 16px;
+      padding: 16px 8px 16px 16px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--color-text-muted);
+      white-space: nowrap;
+      transition: background 0.18s, color 0.18s;
+      box-sizing: border-box;
+    }
+
+    .td-talks {
+      padding: 0 !important;
+    }
+
+    .program-talks { display: flex; flex-direction: column; gap: 12px; }
+
+    .program-talk {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px;
+      border-radius: 16px;
+      background: #F3F3F3;
+      cursor: pointer;
+      transition: background 0.18s;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .program-talk:hover { background: var(--color-red); }
+
+    .program-talk-content { flex: 1; min-width: 0; }
+
+    .talk-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--color-dark);
+      margin-bottom: 8px;
+      line-height: 1.2;
+      transition: color 0.18s;
+    }
+    .program-talk:hover .talk-title { color: #fff; }
+
+    .talk-speaker {
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 400;
+      color: #595959;
+      line-height: 1.5;
+      transition: color 0.18s;
+    }
+    .program-talk:hover .talk-speaker { color: #fff; }
+
+    .talk-arrow {
+      opacity: 0;
+      flex-shrink: 0;
+      margin-left: 16px;
+      padding-top: 4px;
+      transition: opacity 0.18s;
+    }
+    .talk-arrow img { display: block; filter: brightness(0) invert(1); width: 24px; height: 24px; }
+    .program-talk:hover .talk-arrow { opacity: 1; }
+
+    .td-arrow { display: none; }
+
+    /* ============================================================
+       TICKETS
+    ============================================================ */
+    #tickets {
+      padding: var(--sp-24) var(--page-margin);
+      background: var(--color-bg);
+      min-height: 100vh;
+    }
+
+    #tickets .section-title,
+    .ticket-card {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #tickets .section-title.tkt-visible,
+    .ticket-card.tkt-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .tickets-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .ticket-card {
+      background: #F3F3F3;
+      border-radius: 20px;
+      padding: 36px;
+      margin-bottom: var(--sp-5);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto auto;
+      grid-template-areas:
+        "header price"
+        "features action";
+      gap: var(--sp-4) var(--sp-8);
+      align-items: center;
+    }
+
+    .ticket-header {
+      grid-area: header;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .ticket-tier {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 500;
+      color: var(--color-red);
+      font-style: normal;
+    }
+    .ticket-tier-label {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--color-red);
+    }
+
+    .ticket-features {
+      grid-area: features;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-2) var(--sp-4);
+    }
+
+    .ticket-feature {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--color-dark);
+    }
+    .ticket-feature .feat-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: block;
+    }
+    .ticket-feature.off span { color: var(--color-text-muted); }
+
+    .ticket-price-block {
+      grid-area: price;
+      text-align: right;
+      align-self: start;
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
+      white-space: nowrap;
+    }
+    .ticket-price-currency {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--color-dark);
+    }
+    .ticket-price-number {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--color-dark);
+    }
+    .ticket-price-sub {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--color-text-muted);
+    }
+
+    .ticket-action {
+      grid-area: action;
+      align-self: center;
+    }
+
+    .btn-buy {
+      display: block;
+      width: 100%;
+      min-width: 260px;
+      padding: var(--sp-4) var(--sp-8);
+      background: var(--color-purple);
+      color: #fff;
+      font-size: var(--text-base);
+      font-weight: 500;
+      border-radius: 36px;
+      text-align: center;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-buy:hover { background: #5a2ca0; }
+
+    /* ============================================================
+       NEWSLETTER
+    ============================================================ */
+    #newsletter {
+      padding: var(--sp-24) var(--page-margin);
+      background: #ffffff;
+      text-align: center;
+      min-height: 50vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    #pre-footer {
+      width: 100%;
+      min-height: 25vh;
+      background: linear-gradient(180deg, #ffffff 0%, var(--color-red) 100%);
+    }
+
+    .newsletter-title {
+      font-family: var(--font-display);
+      font-size: var(--text-4xl);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--sp-4);
+      color: var(--color-dark);
+    }
+
+    .newsletter-desc {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      max-width: 460px;
+      margin: 0 auto var(--sp-10);
+      line-height: 1.65;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: var(--sp-4);
+      justify-content: center;
+      max-width: 720px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px var(--sp-6);
+      border: 1.5px solid #DDDDDD;
+      border-radius: var(--radius-full);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+      color: var(--color-dark);
+    }
+    .newsletter-input:focus { border-color: var(--color-dark); }
+    .newsletter-input::placeholder { color: var(--color-text-faint); }
+
+    .btn-subscribe {
+      padding: 12px var(--sp-10);
+      background: var(--color-purple);
+      color: #fff;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .btn-subscribe:hover { background: #5a2ca0; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      width: 100%;
+      background: var(--color-red);
+      padding: var(--sp-16) var(--page-margin) var(--sp-10);
+      min-height: 50vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .footer-main {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--sp-16);
+      padding-bottom: var(--sp-16);
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      font-weight: 500;
+      color: #fff;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--sp-6);
+    }
+
+    .footer-tagline {
+      font-size: clamp(0.875rem, 1.4vw, 1.125rem);
+      color: rgba(255,255,255,0.8);
+      max-width: 420px;
+      line-height: 1.5;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      text-align: right;
+      list-style: none;
+    }
+    .footer-nav a {
+      color: rgba(255,255,255,0.8);
+      font-size: var(--text-base);
+      transition: color 0.2s;
+    }
+    .footer-nav a:hover { color: #fff; }
+
+    .footer-bottom {
+      width: 100%;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: var(--sp-5);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--sp-6);
+      flex-wrap: wrap;
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: var(--sp-6);
+      flex-wrap: wrap;
+    }
+    .footer-legal a {
+      font-size: var(--text-xs);
+      color: rgba(255,255,255,0.55);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      transition: color 0.2s;
+    }
+    .footer-legal a:hover { color: rgba(255,255,255,0.9); }
+
+    .footer-copy {
+      font-size: var(--text-xs);
+      color: rgba(255,255,255,0.55);
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1100px) {
+      .speaker-card { flex: 0 0 calc(25% - 12px); }
+    }
+
+    @media (max-width: 900px) {
+      .speaker-card { flex: 0 0 calc(33.333% - 11px); }
+      .ticket-card {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "header"
+          "price"
+          "features"
+          "action";
+      }
+      .ticket-price-block { text-align: left; }
+      .btn-buy { min-width: unset; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .speaker-card { flex: 0 0 calc(50% - 8px); }
+      .footer-main { grid-template-columns: 1fr; }
+      .footer-nav { text-align: left; }
+      .program-row td { padding: var(--sp-3) var(--sp-2); }
+      .td-time { width: 80px; font-size: 0.6rem; }
+    }
+
+    @media (max-width: 480px) {
+      :root { --page-margin: 16px; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .ticket-features { grid-template-columns: 1fr; }
+      .newsletter-form { flex-direction: column; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+    /* ============================================================
+       TALK OVERLAY
+    ============================================================ */
+    #talk-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    #talk-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .talk-ov-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      cursor: pointer;
+    }
+    .talk-ov-card {
+      position: relative;
+      background: #fff;
+      border-radius: 20px;
+      width: min(860px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(20px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #talk-overlay.open .talk-ov-card {
+      transform: translateY(0);
+    }
+    .talk-ov-top {
+      background: var(--color-red);
+      border-radius: 20px 20px 0 0;
+      padding: 28px 32px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .talk-ov-bottom {
+      background: #fff;
+      border-radius: 0 0 20px 20px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .talk-ov-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .talk-ov-brand {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 500;
+      color: #fff;
+    }
+    .talk-ov-close {
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: rgba(255,255,255,0.7);
+      cursor: pointer;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+    .talk-ov-close:hover { color: #fff; }
+    .talk-ov-datetime {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      -webkit-text-fill-color: rgba(255,255,255,0.75);
+    }
+    .talk-ov-datetime a, .talk-ov-datetime * {
+      color: inherit !important;
+      -webkit-text-fill-color: rgba(255,255,255,0.75) !important;
+      text-decoration: none !important;
+      pointer-events: none;
+    }
+    .talk-ov-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 300;
+      color: #fff;
+      line-height: 1.15;
+    }
+    .talk-ov-body {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 32px;
+      padding-top: 8px;
+    }
+    .talk-ov-col-label {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 300;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--color-text-muted);
+      margin-bottom: 12px;
+    }
+    .talk-ov-speakers-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .talk-ov-speakers-list li {
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--color-dark);
+    }
+    .talk-ov-desc {
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--color-dark);
+      margin-bottom: 20px;
+    }
+    .talk-ov-takeaways { margin-top: 4px; }
+    .talk-ov-takeaways-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .talk-ov-takeaways-list li {
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--color-dark);
+    }
+    .talk-ov-takeaways-list li strong {
+      font-weight: 500;
+    }
+    .talk-ov-footer {
+      padding-top: 8px;
+    }
+    .talk-ov-next {
+      background: var(--color-purple);
+      color: #fff;
+      border: none;
+      border-radius: 36px;
+      padding: 12px 28px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .talk-ov-next:hover { background: #5a2ca0; }
+
+    /* ============================================================
+       SPEAKER OVERLAY
+    ============================================================ */
+    #speaker-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    #speaker-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .spk-ov-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+    }
+    .spk-ov-card {
+      position: relative;
+      display: flex;
+      width: min(860px, 100%);
+      max-height: 88vh;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--color-red);
+      transform: translateY(20px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #speaker-overlay.open .spk-ov-card {
+      transform: translateY(0);
+    }
+
+    /* Left panel — photo */
+    .spk-ov-left {
+      flex: 0 0 38%;
+      position: relative;
+      min-height: 460px;
+      padding: 24px;
+    }
+    .spk-ov-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      border-radius: 10px;
+    }
+
+    /* Next Speaker circle — on card, straddles left/right panel boundary */
+    .spk-ov-next {
+      position: absolute;
+      bottom: 28px;
+      left: calc(38% - 72px);
+      width: 96px;
+      height: 96px;
+      min-width: 96px;
+      min-height: 96px;
+      border-radius: 50%;
+      background: #fff;
+      border: none;
+      color: var(--color-dark);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transition: background 0.2s;
+      text-align: center;
+    }
+    .spk-ov-next:hover { background: #f0f0f0; }
+    .spk-ov-arrow { display: none; }
+
+    /* Right panel — text on red */
+    .spk-ov-right {
+      flex: 1;
+      padding: 48px 36px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+      position: relative;
+    }
+    .spk-ov-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-top: 8px;
+    }
+    .spk-ov-name {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 500;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .spk-ov-role {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.7);
+    }
+    .spk-ov-company {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      color: #fff;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding-top: 8px;
+    }
+    .spk-ov-bio {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: #fff;
+      flex: 1;
+    }
+    .spk-ov-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: rgba(255,255,255,0.6);
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+    .spk-ov-close:hover { color: #fff; }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav class="site-nav">
+    <a href="#hero" class="nav-logo"><span class="bold">me</span>&amp;it</a>
+    <ul class="nav-links">
+      <li><a href="#introduction">Introduction</a></li>
+      <li><a href="#speakers">Speakers</a></li>
+      <li><a href="#program">Program</a></li>
+      <li><a href="#tickets">Tickets</a></li>
+      <li><a href="#newsletter">Newsletter</a></li>
+    </ul>
+    <a href="#tickets" class="nav-cta">Pre-register for 2025</a>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero">
+    <div id="hero-bg"></div>
+    <div class="hero-content">
+      <h1 class="hero-title"><span class="bold">me</span>&amp;it</h1>
+      <p class="hero-subtitle">How can we co-work with AI without losing our voices as creatives?</p>
+      <div class="hero-actions">
+        <a href="#tickets" class="btn-pill btn-white">Pre-register for 2026</a>
+        <a href="#program" class="btn-pill btn-outline">Lectures list</a>
+      </div>
+    </div>
+    <p class="hero-hint">You can move the circles or add more by clicking on the screen.</p>
+  </section>
+
+  <!-- ============================================================
+       INTRODUCTION
+  ============================================================ -->
+  <section id="introduction">
+    <div class="intro-sticky">
+      <div class="intro-bg-overlay" id="intro-bg-overlay"></div>
+      <div class="intro-text-wrap">
+        <p class="intro-animated-text" id="intro-text">We are living in the most creative first time, anyone can make anything, instantly, at the push of a button. But, when everything is this easy, everything also starts to sound the same. me&amp;it is a multidisciplinary summit tackling the most important question of this era — how can we control these technological advances as tools, without losing our own voice?</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SPEAKERS
+  ============================================================ -->
+  <section id="speakers">
+    <div class="container">
+      <h2 class="section-title">Speakers</h2>
+      <div class="speakers-grid">
+
+        <div class="speaker-card" data-bio="Elena Rostova is a Basel School of Design and RCA alumna who mastered rigorous Swiss grid systems before subverting them through creative technology. After building dynamic visual identity systems at Studio Dumbar and leading digital transition audits for global brands at Base Design, she co-founded Monoculture Lab. As the Berlin-based collective's Creative Lead, she now researches algorithmic bias and develops non-conformist digital boilerplate. Her core philosophy fights the homogenization of global design by advocating for designed resistance and the intentional injection of human friction into automated workflows.">
+          <img src="assets/elena_rostova.jpg" alt="Elena Rostova" loading="lazy">
+          <div class="speaker-info">
+            <p class="speaker-name">Elena Rostova</p>
+            <p class="speaker-role">Creative lead</p>
+            <p class="speaker-company">ZEL</p>
+          </div>
+        </div>
+
+        <div class="speaker-card" data-bio="Marcus Vance is a systems thinker and model architect at PPL, where he leads the orchestration of multi-modal AI pipelines for creative production. With a background in computational linguistics and interaction design, he bridges the gap between machine learning infrastructure and human creative intent. His work focuses on building AI systems that amplify rather than replace creative decision-making.">
+          <img src="assets/marcus_vance.png" alt="Marcus Vance" loading="lazy">
+          <div class="speaker-info">
+            <p class="speaker-name">Marcus Vance</p>
+            <p class="speaker-role">Model Orchestration</p>
+            <p class="speaker-company">PPL</p>
+          </div>
+        </div>
+
+        <div class="speaker-card" data-bio="Viktor Cross is the Lead Creative Developer at Override, a studio pioneering the intersection of generative code and brand identity. A former game developer turned creative technologist, Viktor builds interactive experiences that challenge the notion of authorship in the age of AI. His practice questions who holds creative authority when algorithms become collaborators.">
+          <img src="assets/viktor_cross.png" alt="Viktor Cross" loading="lazy">
+          <div class="speaker-info">
+            <p class="speaker-name">Viktor Cross</p>
+            <p class="speaker-role">Lead Creative Developer</p>
+            <p class="speaker-company">Override</p>
+          </div>
+        </div>
+
+        <div class="speaker-card" data-bio="Renee Hayes is a brand strategist at Default who has spent a decade helping organizations navigate the tension between algorithmic efficiency and authentic identity. She specializes in brand systems that resist commodification, working with companies to articulate what makes them irreducibly human in an era of AI-generated sameness.">
+          <img src="assets/renee_hayes.png" alt="Renee Hayes" loading="lazy">
+          <div class="speaker-info">
+            <p class="speaker-name">Renee Hayes</p>
+            <p class="speaker-role">Brand Strategist</p>
+            <p class="speaker-company">Default</p>
+          </div>
+        </div>
+
+        <div class="speaker-card" data-bio="Dr. Silas Thorne is a Principal Creative Anthropologist at ZEL whose research examines how AI tools are reshaping creative labor and cultural production. Drawing on fieldwork across design studios in twelve countries, his work documents the emergence of new creative rituals and resistance strategies in response to automation. He advocates for intentional friction as a design principle.">
+          <img src="assets/dr_silas_thorne.png" alt="Dr. Silas Thorne" loading="lazy">
+          <div class="speaker-info">
+            <p class="speaker-name">Dr. Silas Thorne</p>
+            <p class="speaker-role">Creative Anthropologist</p>
+            <p class="speaker-company">ZEL</p>
+          </div>
+        </div>
+
+        <div class="speaker-card" data-bio="Linnea Choi is a UX Director at Counter Echo Media who specializes in sonic interaction design and generative audio experiences. Her work explores how sound, space, and identity intersect in an age of deepfakes and synthetic media. She develops frameworks for authentic voice preservation in digital environments.">
+          <img src="assets/linnea_choi.png" alt="Linnea Choi" loading="lazy">
+          <div class="speaker-info">
+            <p class="speaker-name">Linnea Choi</p>
+            <p class="speaker-role">UX Director</p>
+            <p class="speaker-company">Counter Echo Media</p>
+          </div>
+        </div>
+
+        <div class="speaker-card" data-bio="Chloe Novak is the UX Director at Economy Inc. whose practice centers on the curation economy — the idea that taste, judgment, and editorial vision are becoming the most valuable creative skills. She designs systems that help organizations develop and express genuine aesthetic identity in an era of infinite AI-generated content.">
+          <img src="assets/chloe_novak.png" alt="Chloe Novak" loading="lazy">
+          <div class="speaker-info">
+            <p class="speaker-name">Chloe Novak</p>
+            <p class="speaker-role">UX Director</p>
+            <p class="speaker-company">Economy Inc.</p>
+          </div>
+        </div>
+
+        <div class="speaker-card" data-bio="Dr. Alan Sterling is Director of R&D at AFC, where his team investigates algorithmic decay — the gradual erosion of human originality and textural diversity in creative output as AI tools proliferate. A former computational neuroscientist, he brings a rigorous empirical approach to questions about creativity, originality, and the preservation of human aesthetic fingerprints.">
+          <img src="assets/dr_alan_sterling.png" alt="Dr. Alan Sterling" loading="lazy">
+          <div class="speaker-info">
+            <p class="speaker-name">Dr. Alan Sterling</p>
+            <p class="speaker-role">Director of R&amp;D</p>
+            <p class="speaker-company">AFC</p>
+          </div>
+        </div>
+
+        <div class="speaker-card" data-bio="Nia Sterling is Head of Sound Design at ODS, where she develops tools and methodologies for protecting artistic voice in an era of audio deepfakes and AI composition. Her work sits at the intersection of acoustic identity, digital rights, and creative autonomy. She is a leading advocate for sound creators' rights in the age of synthetic media.">
+          <img src="assets/nia_sterling.png" alt="Nia Sterling" loading="lazy">
+          <div class="speaker-info">
+            <p class="speaker-name">Nia Sterling</p>
+            <p class="speaker-role">Head of Sound Design</p>
+            <p class="speaker-company">ODS</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROGRAM
+  ============================================================ -->
+  <section id="program">
+    <div class="program-inner container">
+      <h2 class="section-title">Program</h2>
+
+      <!-- July 24 -->
+      <div class="program-day">
+        <h3 class="program-day-label">July 24</h3>
+        <table class="program-table">
+          <tbody>
+
+            <tr class="program-row program-row--meta">
+              <td class="td-time"><div class="time-tag">08:30–09:30</div></td>
+              <td class="program-meta-label" colspan="2">REGISTRATION</td>
+            </tr>
+
+            <tr class="program-row">
+              <td class="td-time"><div class="time-tag">09:30–13:00</div></td>
+              <td class="td-talks">
+                <div class="program-talks">
+                  <div class="program-talk" data-talk-id="t1">
+                    <div class="program-talk-content">
+                      <p class="talk-title">The Monoculture Trap: Designing Friction Back into AI Systems</p>
+                      <p class="talk-speaker">Creative lead · ZEL / Elena Rostova</p>
+                    </div>
+                    <span class="talk-arrow"><img src="assets/arrow_up_right.svg" alt="" width="20" height="20"></span>
+                  </div>
+                  <div class="program-talk" data-talk-id="t2">
+                    <div class="program-talk-content">
+                      <p class="talk-title">Beyond the Prompt: Engineering the Signature Style</p>
+                      <p class="talk-speaker">Director of Model Orchestration · PPL / Marcus Vance</p>
+                    </div>
+                    <span class="talk-arrow"><img src="assets/arrow_up_right.svg" alt="" width="20" height="20"></span>
+                  </div>
+                  <div class="program-talk" data-talk-id="t3">
+                    <div class="program-talk-content">
+                      <p class="talk-title">Matrix &amp; Material: Code Audit &amp; Architecture Lab</p>
+                      <p class="talk-speaker">Creative lead · ZEL / Elena Rostova</p>
+                      <p class="talk-speaker">Lead creative developer · Override / Viktor Cross</p>
+                      <p class="talk-speaker">Brand strategist · Default / Renee Hayes</p>
+                    </div>
+                    <span class="talk-arrow"><img src="assets/arrow_up_right.svg" alt="" width="20" height="20"></span>
+                  </div>
+                </div>
+              </td>
+              <td class="td-arrow">↗</td>
+            </tr>
+
+            <tr class="program-row program-row--meta">
+              <td class="td-time"><div class="time-tag">13:00–14:00</div></td>
+              <td class="program-meta-label" colspan="2">LUNCH</td>
+            </tr>
+
+            <tr class="program-row">
+              <td class="td-time"><div class="time-tag">14:00–16:00</div></td>
+              <td class="td-talks">
+                <div class="program-talks">
+                  <div class="program-talk" data-talk-id="t4">
+                    <div class="program-talk-content">
+                      <p class="talk-title">The Hyper-Accessible Creative: Standing Out in an Age of Zero Effort</p>
+                      <p class="talk-speaker">Principal Creative Anthropologist · ZEL / Dr. Silas Thorne</p>
+                    </div>
+                    <span class="talk-arrow"><img src="assets/arrow_up_right.svg" alt="" width="20" height="20"></span>
+                  </div>
+                  <div class="program-talk" data-talk-id="t5">
+                    <div class="program-talk-content">
+                      <p class="talk-title">Counter-Echoes: Sound, Space, and Identity in Generative Media</p>
+                      <p class="talk-speaker">Lead sound architect · Counter Echo Media / Linnea Choi</p>
+                    </div>
+                    <span class="talk-arrow"><img src="assets/arrow_up_right.svg" alt="" width="20" height="20"></span>
+                  </div>
+                </div>
+              </td>
+              <td class="td-arrow">↗</td>
+            </tr>
+
+            <tr class="program-row program-row--meta">
+              <td class="td-time"><div class="time-tag">16:00–16:45</div></td>
+              <td class="program-meta-label" colspan="2">SUMMING UP THE DAY</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <!-- July 25 -->
+      <div class="program-day">
+        <h3 class="program-day-label">July 25</h3>
+        <table class="program-table">
+          <tbody>
+
+            <tr class="program-row program-row--meta">
+              <td class="td-time"><div class="time-tag">08:30–09:30</div></td>
+              <td class="program-meta-label" colspan="2">OPENING</td>
+            </tr>
+
+            <tr class="program-row">
+              <td class="td-time"><div class="time-tag">09:30–13:00</div></td>
+              <td class="td-talks">
+                <div class="program-talks">
+                  <div class="program-talk" data-talk-id="t6">
+                    <div class="program-talk-content">
+                      <p class="talk-title">The Homogenized Canvas: Overcoming the Default Aesthetic</p>
+                      <p class="talk-speaker">Brand strategist · Default / Renee Hayes</p>
+                    </div>
+                    <span class="talk-arrow"><img src="assets/arrow_up_right.svg" alt="" width="20" height="20"></span>
+                  </div>
+                  <div class="program-talk" data-talk-id="t7">
+                    <div class="program-talk-content">
+                      <p class="talk-title">Counter-Prompt: The Algorithmic Override</p>
+                      <p class="talk-speaker">Lead creative developer · Override / Viktor Cross</p>
+                      <p class="talk-speaker">UX Director · Economy Inc. / Chloe Novak</p>
+                    </div>
+                    <span class="talk-arrow"><img src="assets/arrow_up_right.svg" alt="" width="20" height="20"></span>
+                  </div>
+                  <div class="program-talk" data-talk-id="t8">
+                    <div class="program-talk-content">
+                      <p class="talk-title">Algorithmic Decay: The Lost Texture of Human Originality</p>
+                      <p class="talk-speaker">Director of R&amp;D · AFC / Dr. Alan Sterling</p>
+                    </div>
+                    <span class="talk-arrow"><img src="assets/arrow_up_right.svg" alt="" width="20" height="20"></span>
+                  </div>
+                </div>
+              </td>
+              <td class="td-arrow">↗</td>
+            </tr>
+
+            <tr id="trigger-lunch" class="program-row program-row--meta">
+              <td class="td-time"><div class="time-tag">13:00–14:00</div></td>
+              <td class="program-meta-label" colspan="2">LUNCH</td>
+            </tr>
+
+            <tr class="program-row">
+              <td class="td-time"><div class="time-tag">14:00–16:00</div></td>
+              <td class="td-talks">
+                <div class="program-talks">
+                  <div class="program-talk" data-talk-id="t9">
+                    <div class="program-talk-content">
+                      <p class="talk-title">Sonic Autonomy: Protecting Voice in a World of Deepfakes</p>
+                      <p class="talk-speaker">Head of Sound Design · ODS / Nia Sterling</p>
+                    </div>
+                    <span class="talk-arrow"><img src="assets/arrow_up_right.svg" alt="" width="20" height="20"></span>
+                  </div>
+                  <div id="trigger-curation" class="program-talk" data-talk-id="t10">
+                    <div class="program-talk-content">
+                      <p class="talk-title">The Curation Economy: Why Taste Is the New Skillset</p>
+                      <p class="talk-speaker">UX Director · Economy Inc. / Chloe Novak</p>
+                    </div>
+                    <span class="talk-arrow"><img src="assets/arrow_up_right.svg" alt="" width="20" height="20"></span>
+                  </div>
+                </div>
+              </td>
+              <td class="td-arrow">↗</td>
+            </tr>
+
+            <tr class="program-row program-row--meta">
+              <td class="td-time"><div class="time-tag">16:00–16:45</div></td>
+              <td class="program-meta-label" colspan="2">SUMMING UP THE DAY</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TICKETS
+  ============================================================ -->
+  <section id="tickets">
+    <div class="tickets-inner container">
+      <h2 class="section-title">Purchase a ticket</h2>
+
+      <!-- me Admission -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <span class="ticket-tier">me</span>
+          <span class="ticket-tier-label">Admission</span>
+        </div>
+        <div class="ticket-price-block">
+          <span class="ticket-price-currency">$</span>
+          <span class="ticket-price-number">30</span>
+          <span class="ticket-price-sub">/ per day</span>
+        </div>
+        <div class="ticket-features">
+          <div class="ticket-feature">
+            <img src="assets/v.svg" class="feat-icon" alt="✓"><span>Entrance to the event</span>
+          </div>
+          <div class="ticket-feature off">
+            <img src="assets/X.svg" class="feat-icon" alt="✕"><span>Special parking place</span>
+          </div>
+          <div class="ticket-feature off">
+            <img src="assets/X.svg" class="feat-icon" alt="✕"><span>No lunch incl.</span>
+          </div>
+          <div class="ticket-feature off">
+            <img src="assets/X.svg" class="feat-icon" alt="✕"><span>Exclusive summit merch kit</span>
+          </div>
+        </div>
+        <div class="ticket-action">
+          <button class="btn-buy">Buy ticket</button>
+        </div>
+      </div>
+
+      <!-- me&it Admission -->
+      <div class="ticket-card">
+        <div class="ticket-header">
+          <span class="ticket-tier">me&amp;it</span>
+          <span class="ticket-tier-label">Admission</span>
+        </div>
+        <div class="ticket-price-block">
+          <span class="ticket-price-currency">$</span>
+          <span class="ticket-price-number">100</span>
+          <span class="ticket-price-sub">/ per day</span>
+        </div>
+        <div class="ticket-features">
+          <div class="ticket-feature">
+            <img src="assets/v.svg" class="feat-icon" alt="✓"><span>Entrance to the event</span>
+          </div>
+          <div class="ticket-feature">
+            <img src="assets/v.svg" class="feat-icon" alt="✓"><span>Special parking place</span>
+          </div>
+          <div class="ticket-feature">
+            <img src="assets/v.svg" class="feat-icon" alt="✓"><span>Lunch incl.</span>
+          </div>
+          <div class="ticket-feature">
+            <img src="assets/v.svg" class="feat-icon" alt="✓"><span>Exclusive summit merch kit</span>
+          </div>
+        </div>
+        <div class="ticket-action">
+          <button class="btn-buy">Buy ticket</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       NEWSLETTER
+  ============================================================ -->
+  <section id="newsletter">
+    <h2 class="newsletter-title">Subscribe to our newsletter</h2>
+    <p class="newsletter-desc">By submitting, you agree to receive email communications from me&amp;it events, including upcoming promotions and discounted tickets, new, and access to exclusive invite-only events.</p>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="text" class="newsletter-input" placeholder="Full name" autocomplete="name">
+      <input type="email" class="newsletter-input" placeholder="Email" autocomplete="email">
+      <button type="submit" class="btn-subscribe">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <div id="pre-footer"></div>
+
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <p class="footer-logo">me&amp;it</p>
+        <p class="footer-tagline">How can we co-work with AI without losing our voices as creatives?</p>
+      </div>
+      <ul class="footer-nav">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#speakers">Speakers</a></li>
+        <li><a href="#program">Programs</a></li>
+        <li><a href="#newsletter">Newsletter</a></li>
+        <li><a href="#tickets">Tickets</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <a href="#">Terms &amp; Conditions</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookies</a>
+        <a href="#">Manage Cookies</a>
+      </div>
+      <p class="footer-copy">me&amp;it © 2026</p>
+    </div>
+  </footer>
+
+  <!-- Lenis smooth scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <!-- p5.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+
+  <!-- ============================================================
+       HERO P5 SKETCH
+  ============================================================ -->
+  <script>
+    new p5(function (p) {
+      let circles = [];
+      const friction    = 0.99;
+      const restitution = 0.9;
+
+      let dragging = null;
+      let lastX, lastY, tvx = 0, tvy = 0;
+
+      function makeCircle(x, y, r) {
+        return { x, y, vx: 0, vy: 0, r, m: r * r };
+      }
+
+      p.setup = function () {
+        let cnv = p.createCanvas(p.windowWidth, p.windowHeight);
+        cnv.parent('hero-bg');
+
+        // Seed circles spread across the canvas
+        circles.push(makeCircle(p.width * 0.12, p.height * 0.15, 90));
+        circles.push(makeCircle(p.width * 0.33, p.height * 0.08, 55));
+        circles.push(makeCircle(p.width * 0.58, p.height * 0.20, 75));
+        circles.push(makeCircle(p.width * 0.82, p.height * 0.12, 60));
+        circles.push(makeCircle(p.width * 0.93, p.height * 0.52, 48));
+        circles.push(makeCircle(p.width * 0.77, p.height * 0.78, 80));
+        circles.push(makeCircle(p.width * 0.45, p.height * 0.88, 52));
+        circles.push(makeCircle(p.width * 0.08, p.height * 0.72, 66));
+        circles.push(makeCircle(p.width * 0.24, p.height * 0.50, 42));
+      };
+
+      p.windowResized = function () {
+        p.resizeCanvas(p.windowWidth, p.windowHeight);
+      };
+
+      p.draw = function () {
+        p.background('#300A6E');
+
+        // Track smoothed drag velocity
+        if (dragging !== null) {
+          tvx = 0.7 * (p.mouseX - lastX) + 0.3 * tvx;
+          tvy = 0.7 * (p.mouseY - lastY) + 0.3 * tvy;
+          lastX = p.mouseX;
+          lastY = p.mouseY;
+        }
+
+        // Move + wall bounce
+        for (let i = 0; i < circles.length; i++) {
+          if (i === dragging) continue;
+          let c = circles[i];
+          c.x += c.vx; c.vx *= friction;
+          c.y += c.vy; c.vy *= friction;
+          if (c.x < c.r)             { c.x = c.r;             c.vx = -c.vx; }
+          else if (c.x > p.width  - c.r) { c.x = p.width  - c.r; c.vx = -c.vx; }
+          if (c.y < c.r)             { c.y = c.r;             c.vy = -c.vy; }
+          else if (c.y > p.height - c.r) { c.y = p.height - c.r; c.vy = -c.vy; }
+          if (p.abs(c.vx) < 0.03) c.vx = 0;
+          if (p.abs(c.vy) < 0.03) c.vy = 0;
+        }
+
+        // Resolve collisions
+        for (let i = 0; i < circles.length; i++) {
+          for (let j = i + 1; j < circles.length; j++) {
+            collide(circles[i], circles[j]);
+          }
+        }
+
+        // Connecting lines
+        p.stroke(255, 255, 255, 60);
+        p.strokeWeight(1);
+        for (let i = 0; i < circles.length; i++) {
+          for (let j = i + 1; j < circles.length; j++) {
+            p.line(circles[i].x, circles[i].y, circles[j].x, circles[j].y);
+          }
+        }
+
+        // Circles
+        p.noStroke();
+        p.fill('#C10A28');
+        for (let c of circles) {
+          p.circle(c.x, c.y, 2 * c.r);
+        }
+      };
+
+      function collide(a, b) {
+        let dx   = b.x - a.x;
+        let dy   = b.y - a.y;
+        let dist = p.sqrt(dx * dx + dy * dy);
+        let minDist = a.r + b.r;
+        if (dist === 0) { dx = 0.01; dist = 0.01; }
+        if (dist >= minDist) return;
+
+        let nx = dx / dist;
+        let ny = dy / dist;
+
+        let overlap = minDist - dist;
+        let totalM  = a.m + b.m;
+        a.x -= nx * overlap * (b.m / totalM);
+        a.y -= ny * overlap * (b.m / totalM);
+        b.x += nx * overlap * (a.m / totalM);
+        b.y += ny * overlap * (a.m / totalM);
+
+        let rvx = b.vx - a.vx;
+        let rvy = b.vy - a.vy;
+        let velAlongNormal = rvx * nx + rvy * ny;
+        if (velAlongNormal > 0) return;
+
+        let impulse = -(1 + restitution) * velAlongNormal / totalM;
+        a.vx -= impulse * b.m * nx;
+        a.vy -= impulse * b.m * ny;
+        b.vx += impulse * a.m * nx;
+        b.vy += impulse * a.m * ny;
+      }
+
+      p.mousePressed = function () {
+        if (p.mouseButton !== p.RIGHT) {
+          for (let i = circles.length - 1; i >= 0; i--) {
+            if (p.dist(p.mouseX, p.mouseY, circles[i].x, circles[i].y) < circles[i].r) {
+              dragging = i;
+              lastX = p.mouseX; lastY = p.mouseY; tvx = 0; tvy = 0;
+              return;
+            }
+          }
+          let nr = p.random(50, 75);
+          let nx = p.constrain(p.mouseX, nr, p.width  - nr);
+          let ny = p.constrain(p.mouseY, nr, p.height - nr);
+          circles.push(makeCircle(nx, ny, nr));
+        }
+      };
+
+      p.mouseDragged = function () {
+        if (dragging !== null) {
+          let c  = circles[dragging];
+          let tx = p.constrain(p.mouseX, c.r, p.width  - c.r);
+          let ty = p.constrain(p.mouseY, c.r, p.height - c.r);
+          c.x = p.lerp(c.x, tx, 0.2);
+          c.y = p.lerp(c.y, ty, 0.2);
+        }
+      };
+
+      p.mouseReleased = function () {
+        if (dragging !== null) {
+          circles[dragging].vx = tvx * 1.5;
+          circles[dragging].vy = tvy * 1.5;
+          dragging = null;
+        }
+      };
+    }, 'hero-bg');
+  </script>
+
+  <!-- Talk Overlay -->
+  <div id="talk-overlay" aria-modal="true" role="dialog" aria-hidden="true">
+    <div class="talk-ov-backdrop"></div>
+    <div class="talk-ov-card">
+      <div class="talk-ov-top">
+        <div class="talk-ov-header">
+          <span class="talk-ov-brand">me&amp;it</span>
+          <button class="talk-ov-close" aria-label="Close">✕</button>
+        </div>
+        <p class="talk-ov-datetime"></p>
+        <h2 class="talk-ov-title"></h2>
+      </div>
+      <div class="talk-ov-bottom">
+        <div class="talk-ov-body">
+          <div class="talk-ov-speakers-col">
+            <p class="talk-ov-col-label">Speakers</p>
+            <ul class="talk-ov-speakers-list"></ul>
+          </div>
+          <div class="talk-ov-details-col">
+            <p class="talk-ov-col-label">Details</p>
+            <p class="talk-ov-desc"></p>
+            <div class="talk-ov-takeaways">
+              <p class="talk-ov-col-label">Key Takeaways</p>
+              <ul class="talk-ov-takeaways-list"></ul>
+            </div>
+          </div>
+        </div>
+        <div class="talk-ov-footer">
+          <button class="talk-ov-next">Next Talk</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Speaker Overlay -->
+  <div id="speaker-overlay" aria-modal="true" role="dialog" aria-hidden="true">
+    <div class="spk-ov-backdrop"></div>
+    <div class="spk-ov-card">
+      <div class="spk-ov-left">
+        <img class="spk-ov-img" src="" alt="">
+      </div>
+      <button class="spk-ov-next">Next<br>Speaker</button>
+      <div class="spk-ov-right">
+        <div class="spk-ov-top">
+          <div>
+            <p class="spk-ov-name"></p>
+            <p class="spk-ov-role"></p>
+          </div>
+          <p class="spk-ov-company"></p>
+        </div>
+        <p class="spk-ov-bio"></p>
+        <button class="spk-ov-close" aria-label="Close">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       INTRODUCTION SCROLL REVEAL
+  ============================================================ -->
+  <script>
+    (function () {
+      const textEl  = document.getElementById('intro-text');
+      const overlay = document.getElementById('intro-bg-overlay');
+      const section = document.getElementById('introduction');
+      if (!textEl || !section) return;
+
+      // Split into word spans, preserving spaces
+      textEl.innerHTML = textEl.innerHTML
+        .split(/(\s+)/)
+        .map(token => token.trim()
+          ? `<span class="intro-word">${token}</span>`
+          : token)
+        .join('');
+
+      const wordEls = Array.from(textEl.querySelectorAll('.intro-word'));
+
+      function update() {
+        const scrollY      = window.scrollY;
+        const sectionTop   = section.offsetTop;
+        const sectionH     = section.offsetHeight;
+        const viewportH    = window.innerHeight;
+        const scrollable   = sectionH - viewportH;
+        const progress     = Math.max(0, Math.min(1, (scrollY - sectionTop) / scrollable));
+
+        // Fade out purple overlay — done by 30% scroll
+        if (overlay) overlay.style.opacity = Math.max(0, 1 - progress / 0.30);
+
+        // Reveal words proportionally through scroll progress
+        wordEls.forEach((w, i) => {
+          w.classList.toggle('revealed', progress >= i / wordEls.length);
+        });
+      }
+
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    })();
+  </script>
+
+  <!-- ============================================================
+       SMOOTH SCROLL (Lenis)
+  ============================================================ -->
+  <script>
+    const lenis = new Lenis({
+      duration: 1.4,
+      easing: t => 1 - Math.pow(1 - t, 4),
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.2,
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    lenis.on('scroll', () => window.dispatchEvent(new Event('lenisScroll')));
+
+    // Speakers scroll-in animation — hooked into Lenis so it fires reliably
+    (() => {
+      const section = document.querySelector('#speakers');
+      const heading = section.querySelector('.section-title');
+      const cards = [...section.querySelectorAll('.speaker-card')];
+      const ROW_SIZE = 5;
+      let fired = false;
+
+      function triggerSpeakers() {
+        if (fired) return;
+        const rect = heading.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.75) return;
+        fired = true;
+
+        setTimeout(() => heading.classList.add('spk-visible'), 0);
+        cards.slice(0, ROW_SIZE).forEach((card, i) => {
+          setTimeout(() => card.classList.add('spk-visible'), 250 + i * 120);
+        });
+        const row2Start = 250 + ROW_SIZE * 120 + 100;
+        cards.slice(ROW_SIZE).forEach((card, i) => {
+          setTimeout(() => card.classList.add('spk-visible'), row2Start + i * 120);
+        });
+      }
+
+      // Check on every Lenis scroll tick
+      window.addEventListener('lenisScroll', triggerSpeakers);
+      // Also hook directly after lenis is set up via a custom event
+      document.addEventListener('lenis:scroll', triggerSpeakers);
+      window.addEventListener('scroll', triggerSpeakers);
+    })();
+
+    // Program scroll-in animation — each item reveals as it enters viewport
+    (() => {
+      const section = document.querySelector('#program');
+      const items = [
+        section.querySelector('.section-title'),
+        ...section.querySelectorAll('.program-day-label, .program-row')
+      ];
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('prg-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        rootMargin: '0px 0px -10% 0px',
+        threshold: 0
+      });
+
+      items.forEach(el => observer.observe(el));
+    })();
+
+    // Tickets scroll-triggered animations
+    (() => {
+      const tktTitle   = document.querySelector('#tickets .section-title');
+      const cards      = document.querySelectorAll('.ticket-card');
+      const lunchEl    = document.getElementById('trigger-lunch');
+      const curationEl = document.getElementById('trigger-curation');
+
+      let titleShown = false, card1Shown = false, card2Shown = false;
+
+      function checkTickets() {
+        if (!lunchEl || !curationEl) return;
+        const lunchTop     = lunchEl.getBoundingClientRect().top;
+        const curationTop  = curationEl.getBoundingClientRect().top;
+        const vh = window.innerHeight;
+
+        if (!titleShown && lunchTop <= vh * 0.15) {
+          titleShown = true;
+          tktTitle.classList.add('tkt-visible');
+        }
+
+        if (!card1Shown && curationTop <= vh * 0.15) {
+          card1Shown = true;
+          if (cards[0]) cards[0].classList.add('tkt-visible');
+        }
+
+        if (!card2Shown && curationTop <= -150) {
+          card2Shown = true;
+          if (cards[1]) setTimeout(() => cards[1].classList.add('tkt-visible'), 120);
+        }
+      }
+
+      lenis.on('scroll', checkTickets);
+      window.addEventListener('scroll', checkTickets);
+    })();
+
+    // Talk overlay
+    (() => {
+      const TALKS = {
+        t1: {
+          desc: 'In the current design landscape, generative AI has made creation hyper-accessible. However, when the barrier to technical execution drops to zero, a critical flaw emerges: the predictive models driving these tools rely on the same centralized data pools, forcing global design into a sea of indistinguishable, optimized uniformity. This lecture dissects the mechanics of this corporate "monoculture trap" and demonstrates how reliance on out-of-the-box algorithmic parameters strips away the proprietary edge that defines elite design.',
+          takeaways: [
+            { bold: 'The Blueprint of Same:', text: ' An architectural breakdown of how default platform settings and standardized AI pipelines subtly force digital products into identical stylistic boxes.' },
+            { bold: 'Designed Resistance:', text: ' Practical frameworks for intentionally injecting friction, chaotic analog data, and "human error" back into automated workflows to disrupt predictable machine outputs.' }
+          ]
+        },
+        t2: {
+          desc: 'Most creatives treat AI as a tool that responds to prompts. But the real competitive advantage lies in engineering how AI responds to you — building proprietary datasets, fine-tuning models on your own aesthetic DNA, and creating feedback loops that train systems to amplify your signature style rather than dilute it.',
+          takeaways: [
+            { bold: 'Style as Data:', text: ' How to translate aesthetic instincts into structured training data that machines can learn from.' },
+            { bold: 'The Proprietary Pipeline:', text: ' Building internal AI workflows and fine-tuned models that reflect and reinforce your unique creative identity.' }
+          ]
+        },
+        t3: {
+          desc: 'A hands-on architecture lab examining the hidden code structures and data pipelines that silently shape creative output. Participants audit live AI systems, identify the layers where aesthetic homogenization occurs, and prototype interventions that restore human authorship at the infrastructure level.',
+          takeaways: [
+            { bold: 'Pipeline Audit:', text: ' Step-by-step methodology for tracing where creative decisions get flattened inside generative systems.' },
+            { bold: 'Authorship Interventions:', text: ' Practical techniques for injecting human decision points back into automated creative pipelines.' }
+          ]
+        },
+        t4: {
+          desc: 'When AI lowers the barrier to entry for everyone, differentiation becomes existential. This talk explores what it means to stand out when competence is commoditized — and how the creatives who will define the next decade are those who cultivate irreducible human qualities: taste, judgment, and the capacity for deliberate imperfection.',
+          takeaways: [
+            { bold: 'The Competence Trap:', text: ' Why technical skill alone is no longer a differentiator and what replaces it in an AI-abundant creative market.' },
+            { bold: 'Deliberate Imperfection:', text: ' How strategic roughness, error, and entropy can become a creative signature rather than a liability.' }
+          ]
+        },
+        t5: {
+          desc: 'Generative audio tools are dissolving the boundaries between original composition, synthetic reproduction, and deepfake replication. This session maps the emerging landscape of sonic identity — how AI is simultaneously threatening and expanding the expressive range of sound designers, and what architectural choices protect authentic voice in an age of infinite replication.',
+          takeaways: [
+            { bold: 'Sonic Fingerprinting:', text: ' Methods for embedding identifiable, non-replicable qualities into sound design that survive AI reproduction attempts.' },
+            { bold: 'Spatial Identity:', text: ' How the relationship between sound, physical space, and narrative context creates meaning that generative tools cannot yet replicate.' }
+          ]
+        },
+        t6: {
+          desc: 'Brand identity in the age of AI is under a new kind of pressure: not from bad design, but from average design executed at infinite scale. This talk examines how organizations can build brand systems with enough structural specificity that they resist the gravitational pull toward the mean — remaining recognizable and distinctive even as AI tools proliferate across their industries.',
+          takeaways: [
+            { bold: 'Structural Distinctiveness:', text: ' Designing brand systems with enough specificity that they cannot be accidentally replicated by generic AI outputs.' },
+            { bold: 'The Resistance Audit:', text: ' A practical framework for evaluating how vulnerable your current brand identity is to AI-driven homogenization.' }
+          ]
+        },
+        t7: {
+          desc: 'What happens when you actively fight back against the algorithm? This session explores counter-prompt strategies — deliberate techniques for subverting the default outputs of generative systems and using AI\'s own logic against its tendency toward the predictable. A live demonstration session with real-time overrides of commercial AI outputs.',
+          takeaways: [
+            { bold: 'The Override Toolkit:', text: ' Specific prompt architectures and parameter combinations that consistently produce outputs outside the aesthetic mainstream.' },
+            { bold: 'Collaborative Subversion:', text: ' How multi-disciplinary teams can combine their domain expertise to systematically push AI outputs beyond the default.' }
+          ]
+        },
+        t8: {
+          desc: 'As generative AI floods every creative category with technically competent output, something subtle is being lost — the texture of human error, the trace of individual decision-making, the fingerprint of a specific person\'s aesthetic history. This lecture examines what algorithmic decay looks like from the inside, and why preserving the "impurities" of human creativity may be the most important design challenge of the decade.',
+          takeaways: [
+            { bold: 'Measuring Decay:', text: ' Quantitative and qualitative methods for tracking the erosion of originality and textural diversity in creative output over time.' },
+            { bold: 'Preservation Protocols:', text: ' Institutional and individual practices for protecting human aesthetic fingerprints in an era of AI-mediated production.' }
+          ]
+        },
+        t9: {
+          desc: 'The rise of voice cloning and AI composition tools is forcing a fundamental reckoning for sound professionals: what does it mean to own your voice when it can be reproduced without your consent? This session addresses the legal, ethical, and creative dimensions of sonic autonomy — and proposes a framework for voice sovereignty in the digital age.',
+          takeaways: [
+            { bold: 'Voice Sovereignty:', text: ' Legal and technical frameworks for establishing and protecting ownership over distinctive sonic identities.' },
+            { bold: 'Anti-Deepfake Design:', text: ' How to embed watermarks, acoustic anomalies, and identity signals into audio work that survives synthetic reproduction.' }
+          ]
+        },
+        t10: {
+          desc: 'In an era of infinite AI-generated content, the scarce resource is no longer creation — it\'s curation. The ability to select, sequence, and contextualize is becoming the defining creative skill of the decade. This talk argues that taste is a form of intelligence, and that the creatives who will thrive are those who develop their curation instincts with the same rigor they once applied to technical skills.',
+          takeaways: [
+            { bold: 'Taste as Intelligence:', text: ' The cognitive and cultural foundations of curatorial judgment, and how to develop them deliberately.' },
+            { bold: 'The Curation Stack:', text: ' A practical framework for building systems that support consistent, high-quality editorial decision-making at scale.' }
+          ]
+        }
+      };
+
+      const overlay   = document.getElementById('talk-overlay');
+      const backdrop  = overlay.querySelector('.talk-ov-backdrop');
+      const closeBtn  = overlay.querySelector('.talk-ov-close');
+      const nextBtn   = overlay.querySelector('.talk-ov-next');
+      const datetime  = overlay.querySelector('.talk-ov-datetime');
+      const titleEl   = overlay.querySelector('.talk-ov-title');
+      const speakersList = overlay.querySelector('.talk-ov-speakers-list');
+      const descEl    = overlay.querySelector('.talk-ov-desc');
+      const tkList    = overlay.querySelector('.talk-ov-takeaways-list');
+
+      const talkEls = Array.from(document.querySelectorAll('.program-talk[data-talk-id]'));
+      let current = 0;
+
+      function getContext(el) {
+        const tr = el.closest('tr');
+        const timeTag = tr ? tr.querySelector('.time-tag') : null;
+        const time = timeTag ? timeTag.textContent.trim() : '';
+        const dayLabel = el.closest('.program-day')?.querySelector('.program-day-label')?.textContent.trim() || '';
+        return { time, dayLabel };
+      }
+
+      function populate(el) {
+        const id = el.dataset.talkId;
+        const data = TALKS[id] || {};
+        const { time, dayLabel } = getContext(el);
+        datetime.innerHTML = `<span style="-webkit-text-fill-color:inherit;">${[dayLabel, time].filter(Boolean).join(', ')}</span>`;
+        titleEl.textContent = el.querySelector('.talk-title').textContent;
+        speakersList.innerHTML = '';
+        el.querySelectorAll('.talk-speaker').forEach(s => {
+          const li = document.createElement('li');
+          li.textContent = s.textContent.split('/').pop().trim();
+          speakersList.appendChild(li);
+        });
+        descEl.textContent = data.desc || '';
+        tkList.innerHTML = '';
+        (data.takeaways || []).forEach(tk => {
+          const li = document.createElement('li');
+          li.innerHTML = `<strong>${tk.bold}</strong>${tk.text}`;
+          tkList.appendChild(li);
+        });
+      }
+
+      function openTalk(index) {
+        current = index;
+        populate(talkEls[current]);
+        overlay.removeAttribute('aria-hidden');
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        overlay.querySelector('.talk-ov-card').scrollTop = 0;
+      }
+
+      function closeTalk() {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      talkEls.forEach((el, i) => el.addEventListener('click', () => openTalk(i)));
+      backdrop.addEventListener('click', closeTalk);
+      closeBtn.addEventListener('click', closeTalk);
+      nextBtn.addEventListener('click', () => openTalk((current + 1) % talkEls.length));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTalk(); });
+    })();
+
+    // Speaker overlay
+    (() => {
+      const overlay   = document.getElementById('speaker-overlay');
+      const backdrop  = overlay.querySelector('.spk-ov-backdrop');
+      const img       = overlay.querySelector('.spk-ov-img');
+      const name      = overlay.querySelector('.spk-ov-name');
+      const role      = overlay.querySelector('.spk-ov-role');
+      const company   = overlay.querySelector('.spk-ov-company');
+      const bio       = overlay.querySelector('.spk-ov-bio');
+      const nextBtn   = overlay.querySelector('.spk-ov-next');
+      const closeBtn  = overlay.querySelector('.spk-ov-close');
+
+      const cards = Array.from(document.querySelectorAll('.speaker-card'));
+      let current = 0;
+
+      function populate(card) {
+        const info = card.querySelector('.speaker-info');
+        img.src     = card.querySelector('img').src;
+        img.alt     = card.querySelector('img').alt;
+        name.textContent    = info.querySelector('.speaker-name').textContent;
+        role.textContent    = info.querySelector('.speaker-role').textContent;
+        company.textContent = info.querySelector('.speaker-company').textContent;
+        bio.textContent     = card.dataset.bio || '';
+      }
+
+      function open(index) {
+        current = index;
+        populate(cards[current]);
+        overlay.removeAttribute('aria-hidden');
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function close() {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      cards.forEach((card, i) => card.addEventListener('click', () => open(i)));
+      backdrop.addEventListener('click', close);
+      closeBtn.addEventListener('click', close);
+      nextBtn.addEventListener('click', () => open((current + 1) % cards.length));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    })();
+
+    // Wire up all anchor links to use Lenis scrollTo
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) lenis.scrollTo(target, { offset: 0, duration: 2.0 });
+      });
+    });
+  </script>
+
+</body>
+</html>
